@@ -159,7 +159,7 @@ const getSeedProducts = (catMap) => [
     price: 215.0,
     quantity: 7,
     lowStockThreshold: 8,
-    image: { url: 'https://images.unsplash.com/photo-1544197151-b92ad7c44890?auto=format&fit=crop&w=800&q=80', publicId: '' },
+    image: { url: '/images/wifi-router.jpg', publicId: '' },
   },
 ];
 
