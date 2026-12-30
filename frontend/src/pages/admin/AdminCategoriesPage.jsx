@@ -127,8 +127,10 @@ export function AdminCategoriesPage() {
 
               <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
                 <div className="text-xs font-medium text-slate-500 tabular-nums">
-                  <strong className="text-slate-900">{cat.productCount || 0}</strong> products &bull;{' '}
-                  <strong className="text-slate-900">{cat.totalStock || 0}</strong> units
+                  <strong className="text-slate-900">{cat.productCount || 0}</strong>{' '}
+                  {(cat.productCount || 0) === 1 ? 'product' : 'products'} &bull;{' '}
+                  <strong className="text-slate-900">{cat.totalStock || 0}</strong>{' '}
+                  {(cat.totalStock || 0) === 1 ? 'unit' : 'units'}
                 </div>
                 <div className="flex items-center gap-1">
                   <button

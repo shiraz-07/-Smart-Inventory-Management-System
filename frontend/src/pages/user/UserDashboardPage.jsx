@@ -113,19 +113,19 @@ export function UserDashboardPage() {
                       {order.orderNumber}
                     </td>
                     <td className="px-6 py-4 text-slate-500">{formatDate(order.createdAt)}</td>
-                    <td className="px-6 py-4 text-slate-700">
+                    <td className="whitespace-nowrap px-6 py-4 text-slate-700">
                       {order.items.reduce((s, i) => s + i.quantity, 0)} item(s)
                     </td>
-                    <td className="px-6 py-4 tabular-nums font-bold text-slate-900">
+                    <td className="whitespace-nowrap px-6 py-4 tabular-nums font-bold text-slate-900">
                       {formatCurrency(order.totalAmount)}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="whitespace-nowrap px-6 py-4">
                       <Badge tone={ORDER_STATUS_TONES[order.status]}>{order.status}</Badge>
                     </td>
-                    <td className="px-6 py-4 text-right">
+                    <td className="whitespace-nowrap px-6 py-4 text-right">
                       <Link
                         to={`/orders/${order._id}`}
-                        className="text-xs font-semibold text-brand-600 hover:text-brand-700"
+                        className="whitespace-nowrap text-xs font-semibold text-brand-600 hover:text-brand-700"
                       >
                         View Details &rarr;
                       </Link>

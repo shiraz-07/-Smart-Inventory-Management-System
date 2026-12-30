@@ -114,7 +114,7 @@ export function HomePage() {
                   {cat.name}
                 </p>
                 <p className="mt-2 text-xs font-medium text-slate-500 tabular-nums">
-                  {cat.productCount || 0} products
+                  {cat.productCount || 0} {(cat.productCount || 0) === 1 ? 'product' : 'products'}
                 </p>
               </Link>
             ))}

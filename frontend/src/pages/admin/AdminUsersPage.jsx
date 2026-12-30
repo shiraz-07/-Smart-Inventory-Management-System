@@ -31,7 +31,8 @@ export function AdminUsersPage() {
       const params = new URLSearchParams();
       if (search.trim()) params.set('search', search.trim());
       if (statusFilter) params.set('status', statusFilter);
-      const res = await api.get(`/admin/users?${params.toString()}`);
+      const qs = params.toString();
+      const res = await api.get(qs ? `/admin/users?${qs}` : '/admin/users');
       setUsers(res.data.data || []);
     } catch (err) {
       toast.error(err.userMessage || 'Failed to load users.');
