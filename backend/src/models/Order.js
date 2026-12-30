@@ -1,0 +1,129 @@
+import mongoose from 'mongoose';
+
+export const ORDER_STATUSES = [
+  'Pending',
+  'Processing',
+  'Shipped',
+  'Delivered',
+  'Cancelled',
+];
+
+const orderItemSchema = new mongoose.Schema(
+  {
+    product: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Product',
+      required: true,
+    },
+    name: { type: String, required: true },
+    sku: { type: String, default: '' },
+    image: { type: String, default: '' },
+    price: { type: Number, required: true, min: 0 },
+    quantity: { type: Number, required: true, min: 1 },
+    subtotal: { type: Number, required: true, min: 0 },
+  },
+  { _id: false }
+);
+
+const statusHistorySchema = new mongoose.Schema(
+  {
+    status: {
+      type: String,
+      enum: ORDER_STATUSES,
+      required: true,
+    },
+    note: { type: String, default: '' },
+    updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    updatedAt: { type: Date, default: Date.now },
+  },
+  { _id: false }
+);
+
+const orderSchema = new mongoose.Schema(
+  {
+    orderNumber: {
+      type: String,
+      unique: true,
+      required: true,
+    },
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    items: {
+      type: [orderItemSchema],
+      validate: [(v) => Array.isArray(v) && v.length > 0, 'Order must contain at least one item'],
+    },
+    shippingAddress: {
+      fullName: { type: String, required: true, trim: true },
+      phone: { type: String, required: true, trim: true },
+      street: { type: String, required: true, trim: true },
+      city: { type: String, required: true, trim: true },
+      state: { type: String, trim: true, default: '' },
+      postalCode: { type: String, required: true, trim: true },
+      country: { type: String, required: true, trim: true },
+    },
+    paymentMethod: {
+      type: String,
+      enum: ['COD', 'Card', 'Bank Transfer'],
+      default: 'COD',
+    },
+    subtotalAmount: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    shippingFee: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    taxAmount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    totalAmount: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    status: {
+      type: String,
+      enum: ORDER_STATUSES,
+      default: 'Pending',
+    },
+    notes: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+      default: '',
+    },
+    statusHistory: {
+      type: [statusHistorySchema],
+      default: [],
+    },
+    stockRestored: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+orderSchema.pre('validate', function (next) {
+  if (!this.orderNumber) {
+    const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const rand = Math.floor(10000 + Math.random() * 90000);
+    this.orderNumber = `ORD-${datePart}-${rand}`;
+  }
+  next();
+});
+
+orderSchema.index({ user: 1, createdAt: -1 });
+orderSchema.index({ status: 1, createdAt: -1 });
+
+export const Order = mongoose.model('Order', orderSchema);
